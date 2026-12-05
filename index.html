@@ -7,8 +7,6 @@
 <meta name="theme-color" content="#2563eb">
 <title>버스 정보 포털 | 청주</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E🚌%3C/text%3E%3C/svg%3E">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E🚌%3C/text%3E%3C/svg%3E">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E🚌%3C/text%3E%3C/svg%3E">
 <style>
 :root{--bg:#f3f6fb;--panel:#fff;--text:#172033;--muted:#64748b;--line:#e2e8f0;--accent:#2563eb;--soft:#eaf1ff;--shadow:0 12px 35px #0f172a12}
 [data-theme=dark]{--bg:#0b1220;--panel:#121d30;--text:#edf3ff;--muted:#9aabc4;--line:#26364e;--accent:#72a5ff;--soft:#1b3154;--shadow:0 12px 35px #0005}
@@ -26,21 +24,19 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:12px}
 </style>
 </head>
 <body>
-<header><div class="top"><div class="brand">🚌 버스 정보 포털<small>청주 대중교통 길찾기 · 단일 HTML</small></div><button class="secondary" id="themeBtn" type="button">🌙 다크 모드</button></div>
-<div class="hero"><h1>어디로 이동하시나요?</h1><p>정류장 사이의 버스 경로와 도착 정보를 확인해 보세요.</p></div></header>
+<header><div class="top"><div class="brand">🚌 버스 정보 포털<small>청주 대중교통 도착정보 조회 · 단일 HTML</small></div><button class="secondary" id="themeBtn" type="button">🌙 다크 모드</button></div>
+<div class="hero"><h1>어디로 이동하시나요?</h1><p>출발 정류장의 실시간 버스 도착정보를 확인해 보세요.</p></div></header>
 <main>
 <section class="panel">
-<h2>버스 경로 검색</h2>
+<h2>출발 정류장 도착정보 조회</h2>
 <form id="searchForm" class="formgrid">
 <div class="field"><label for="from">출발 정류장</label><input id="from" list="stops" placeholder="예: 청주교육대학교" autocomplete="off" required></div>
-<div class="field"><label for="to">도착 정류장</label><input id="to" list="stops" placeholder="예: 남청주 정류소" autocomplete="off" required></div>
-<div class="field"><label for="nodeId">출발 정류장 고유 ID (nodeId)</label><input id="nodeId" placeholder="예: CJB283000053" autocomplete="off" required></div>
-<div class="field"><label for="nodeId">출발 정류장 고유 ID (nodeId)</label><input id="nodeId" placeholder="예: CJB283000053" autocomplete="off" required></div>
-<div class="field"><label for="nodeId">출발 정류장 고유 ID (nodeId)</label><input id="nodeId" placeholder="정류장 고유 ID 입력" autocomplete="off" inputmode="text"></div>
+<div class="field"><label for="to">도착 정류장 (현재 경로 안내에는 미사용)</label><input id="to" list="stops" placeholder="예: 남청주 정류소" autocomplete="off"></div>
+<div class="field"><label for="nodeId">출발 정류장 고유 ID (nodeId)</label><input id="nodeId" placeholder="예: CJB283000053" autocomplete="off" inputmode="text" required></div>
 <datalist id="stops"></datalist>
-<button class="go" aria-label="검색" title="검색">➤</button>
+<button class="go" type="submit" aria-label="도착정보 조회" title="도착정보 조회">➤</button>
 </form>
-<div id="message" class="notice" role="status">정류장 이름을 입력해 검색하세요. 실시간 API 연결이 차단되면 안내용 예시 경로를 표시합니다.</div>
+<div id="message" class="notice" role="status">출발 정류장의 실시간 도착정보를 조회합니다. 현재 도착지까지의 경로·환승 안내 기능은 연결되어 있지 않습니다.</div>
 <div id="result" hidden>
 <div class="result"><div class="metric"><b id="bus">—</b><span>도착 예정 버스</span></div><div class="metric"><b id="stopsCount">—</b><span>버스 도착 전 남은 정류장</span></div><div class="metric"><b id="minutes">—</b><span>버스 도착 예정</span></div></div>
 <p id="resultNote" class="muted"></p>
@@ -60,7 +56,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:12px}
 <section class="panel">
 <h2>기다리는 동안 미니게임</h2>
 <div class="tabs">
-<button type="button" data-game="dino">공룡 게임</button><button type="button" class="secondary" data-game="pac">팩맨 미니</button><button type="button" class="secondary" data-game="rummi">루미큐브 연습</button>
+<button type="button" data-game="dino">공룡 게임</button><button type="button" class="secondary" data-game="pac">팩맨 미니</button>
 </div>
 <div id="game" class="gamebox">
 <strong>공룡 점프</strong><p class="muted">화면을 누르거나 스페이스바를 눌러 장애물을 피하세요.</p>
@@ -72,94 +68,525 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:12px}
 </main>
 <script>
 "use strict";
-// 공공데이터포털 일반 인증키. HTML에 직접 넣으면 누구나 개발자 도구에서 볼 수 있습니다.
+
 const SERVICE_KEY = "8966e30a0dbef97f68ce07dbe39640d3d5358a16c54d7c7f7cafb08c5a1e7c17";
 const API_BASE = "https://apis.data.go.kr/1613000/ArvlInfoInqireService";
 const $ = id => document.getElementById(id);
 const stopExamples = ["청주교육대학교","남청주 정류소","청주고등학교","충북대학교","청주시청","가경터미널","청주역","성안길","육거리시장","청주체육관"];
-$("stops").innerHTML = stopExamples.map(x=>`<option value="${x}">`).join("");
-const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function setMessage(msg){$("message").textContent=msg}
-function getHistory(){try{return JSON.parse(localStorage.getItem("busPortalHistory")||"[]")}catch{return []}}
-function saveHistory(from,to,bus){let h=getHistory().filter(x=>!(x.from===from&&x.to===to));h.unshift({from,to,bus,at:Date.now()});localStorage.setItem("busPortalHistory",JSON.stringify(h.slice(0,10)));renderHistory()}
-function renderHistory(){let h=getHistory();$("history").innerHTML=h.length?h.map((x,i)=>`<div class="item"><div><b>${esc(x.from)} → ${esc(x.to)}</b><br><small>${esc(x.bus||"경로 확인 필요")}</small></div><button class="secondary" data-history="${i}" type="button">다시 검색</button></div>`).join(""):'<p class="muted">검색 기록이 없습니다.</p>'}
-$("history").addEventListener("click",e=>{let b=e.target.closest("[data-history]");if(!b)return;let x=getHistory()[+b.dataset.history];$("from").value=x.from;$("to").value=x.to;$("searchForm").requestSubmit()});
-$("clearHistory").onclick=()=>{localStorage.removeItem("busPortalHistory");renderHistory()};
-$("themeBtn").onclick=()=>{let dark=document.documentElement.dataset.theme!=="dark";document.documentElement.dataset.theme=dark?"dark":"light";$("themeBtn").textContent=dark?"☀️ 화이트 모드":"🌙 다크 모드";localStorage.setItem("busPortalTheme",dark?"dark":"light")};
-if(localStorage.getItem("busPortalTheme")==="dark"){$("themeBtn").click()}
-function validStop(x){return x&&String(x).trim().length>=2}
-function showExample(from,to,reason){
- // 예시 값은 실시간 API 결과가 아니며 실제 버스 번호·시간을 보장하지 않습니다.
- $("result").hidden=false;$("bus").textContent="예시 경로";$("stopsCount").textContent="경로 API 필요";$("minutes").textContent="실시간 아님";
- $("resultNote").textContent=`${from} → ${to}. ${reason} 실제 노선/정차 수/소요 시간은 청주시 노선·정류장 데이터가 확인되어야 계산할 수 있습니다.`;
+$("stops").innerHTML = stopExamples.map(x => `<option value="${x}">`).join("");
+
+const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[char]));
+
+function storageGet(key, fallback = null) {
+  try {
+    const value = localStorage.getItem(key);
+    return value === null ? fallback : value;
+  } catch {
+    return fallback;
+  }
 }
-async function apiFetch(url,signal){
- const r=await fetch(url,{method:"GET",mode:"cors",cache:"no-store",signal,headers:{Accept:"application/json"}});
- if(!r.ok)throw new Error(`HTTP ${r.status}${r.status===403?" (403 접근 거부: 인증키·활용신청·허용 도메인·API 권한 확인)":""}`);
- const type=r.headers.get("content-type")||"";
- const body=await r.text();
- if(!body.trim())throw new Error("API 응답이 비어 있습니다.");
- if(type.includes("json")||body.trim().startsWith("{"))return JSON.parse(body);
- if(body.trim().startsWith("<")){let doc=new DOMParser().parseFromString(body,"text/xml");let code=doc.querySelector("resultCode")?.textContent;let msg=doc.querySelector("resultMsg")?.textContent||"XML 오류 응답";throw new Error(`${code||"XML"}: ${msg}`)}
- throw new Error("알 수 없는 API 응답 형식입니다.");
+function storageSet(key, value) {
+  try {
+    localStorage.setItem(key, value);
+    return true;
+  } catch {
+    return false;
+  }
 }
-$("searchForm").addEventListener("submit",async e=>{
- e.preventDefault();let from=$("from").value.trim(),to=$("to").value.trim(),nodeId=$("nodeId").value.trim();
- if(!validStop(from)||!validStop(to)){setMessage("출발지와 도착지를 두 글자 이상 입력해 주세요.");return}
- if(from===to){setMessage("출발지와 도착지는 서로 다르게 입력해 주세요.");return}
- if(!nodeId){setMessage("출발 정류장 고유 ID(nodeId)를 입력해 주세요. 예: CJB283000053");return}
- const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),9000);
- setMessage("정류장과 노선 정보를 확인하고 있습니다…");$("result").hidden=true;
- try{
-  // 국토교통부(TAGO) 도착정보 API의 실제 오퍼레이션입니다.
-  // cityCode와 정류소 고유 ID(nodeId)가 필수이며, 정류장 이름 문자열을 nodeId로 쓸 수 없습니다.
-  // 이 화면은 이름→ID 변환/출발-도착 경로검색 API를 아직 연결하지 않아 실시간 경로로 오인하지 않도록 검증 후 대체 안내합니다.
-  const url=`${API_BASE}/getSttnAcctoArvlPrearngeInfoList?serviceKey=${encodeURIComponent(SERVICE_KEY)}&_type=json&cityCode=33010&nodeId=${encodeURIComponent(nodeId)}`;
-  const data=await apiFetch(url,controller.signal);
-  const header=data?.response?.header, items=data?.response?.body?.items?.item;
-  if(header?.resultCode && header.resultCode!=="00")throw new Error(header.resultMsg||"API에서 오류를 반환했습니다.");
-  if(!items)throw new Error("API 응답에 도착정보가 없습니다. 정류장 ID(nodeId)와 청주시 cityCode 확인이 필요합니다.");
-  const rows=Array.isArray(items)?items:[items];
-  const first=rows.find(x=>x && (x.routeNo || x.arrtime!=null));
-  if(!first)throw new Error("응답에 표시할 도착정보가 없습니다.");
-  $("result").hidden=false;
-  $("bus").textContent=first.routeNo||"버스 정보 없음";
-  $("stopsCount").textContent=first.arrprevstationcnt!=null?`${first.arrprevstationcnt}개`:"—";
-  $("minutes").textContent=first.arrtime!=null?`${Math.max(0,Math.ceil(Number(first.arrtime)/60))}분`:"—";
-  $("resultNote").textContent=`${from} 정류장의 실시간 도착정보입니다. 입력한 도착지(${to})까지의 경로·환승 정보는 이 도착정보 API만으로 계산되지 않습니다.`;
-  setMessage(`실시간 도착정보를 ${rows.length}건 확인했습니다. 경로 검색 결과가 아니라 출발 정류장 도착정보입니다.`);
- }catch(err){
-  const reason=err.name==="AbortError"?"API 응답 시간이 초과되었습니다(9초).":err.message||"네트워크 오류";
-  setMessage(`실시간 정보를 불러오지 못했습니다: ${reason}`);
-  $("result").hidden=true;
- }finally{clearTimeout(timer);saveHistory(from,to,"도착정보 조회")}
+function storageRemove(key) {
+  try {
+    localStorage.removeItem(key);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function setMessage(message) {
+  $("message").textContent = message;
+}
+
+function getHistory() {
+  try {
+    const parsed = JSON.parse(storageGet("busPortalHistory", "[]"));
+    if (!Array.isArray(parsed)) return [];
+    return parsed
+      .filter(item => item && typeof item.from === "string" && typeof item.to === "string")
+      .slice(0, 10);
+  } catch {
+    return [];
+  }
+}
+
+function saveHistory(from, to, status) {
+  const history = getHistory().filter(item => !(item.from === from && item.to === to));
+  history.unshift({ from, to, bus: status, at: Date.now() });
+  storageSet("busPortalHistory", JSON.stringify(history.slice(0, 10)));
+  renderHistory();
+}
+
+function renderHistory() {
+  const history = getHistory();
+  $("history").innerHTML = history.length
+    ? history.map((item, index) => `
+      <div class="item">
+        <div><b>${esc(item.from)}${item.to ? ` → ${esc(item.to)}` : ""}</b><br>
+        <small>${esc(item.bus || "조회 결과 없음")}</small></div>
+        <button class="secondary" data-history="${index}" type="button">다시 검색</button>
+      </div>`).join("")
+    : '<p class="muted">검색 기록이 없습니다.</p>';
+}
+
+$("history").addEventListener("click", event => {
+  const button = event.target.closest("[data-history]");
+  if (!button) return;
+  const item = getHistory()[Number(button.dataset.history)];
+  if (!item) return;
+  $("from").value = item.from;
+  $("to").value = item.to;
+  $("searchForm").requestSubmit();
 });
-$("gpsBtn").onclick=()=>{
- const out=$("gpsMessage");
- if(!navigator.geolocation){out.textContent="이 브라우저는 위치 기능을 지원하지 않습니다.";return}
- out.textContent="위치 권한을 요청하고 있습니다…";
- navigator.geolocation.getCurrentPosition(pos=>{
-  const {latitude,longitude}=pos.coords;
-  out.textContent=`위치 권한 허용됨 · 위도 ${latitude.toFixed(5)}, 경도 ${longitude.toFixed(5)}. 가까운 정류장 검색에는 정류장 좌표 데이터가 추가로 필요합니다.`;
- },err=>{out.textContent=err.code===1?"위치 권한이 거부되었습니다. 브라우저 사이트 설정에서 허용할 수 있습니다.":err.code===3?"위치 확인 시간이 초과되었습니다.":"현재 위치를 확인하지 못했습니다."},{enableHighAccuracy:true,timeout:10000,maximumAge:30000});
-};
-// Dinosaur game: original compact canvas implementation
-let gameTimer=null,score=0,dy=0,vy=0,obx=620,running=false;
-let c=$("dinoCanvas"),ctx=c.getContext("2d");
-function drawDino(){ctx.clearRect(0,0,620,180);ctx.strokeStyle="#64748b";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,150);ctx.lineTo(620,150);ctx.stroke();ctx.fillStyle="#16a34a";ctx.fillRect(55,120+dy,24,30);ctx.fillRect(72,111+dy,13,15);ctx.fillStyle="#172033";ctx.fillRect(81,116+dy,3,3);ctx.fillStyle="#dc2626";ctx.fillRect(obx,125,14,25);ctx.fillRect(obx+5,117,5,12);ctx.fillStyle="#64748b";ctx.font="13px sans-serif";ctx.fillText("SPACE / 터치 = 점프",450,22)}
-function tick(){if(!running)return;vy+=.65;dy=Math.min(0,dy+vy);if(dy===0)vy=0;obx-=6;if(obx< -20){obx=640+Math.random()*160;score++;$("dinoScore").textContent="점수 "+score}if(obx<80&&obx>45&&dy>-12){running=false;clearInterval(gameTimer);ctx.fillStyle="#dc2626";ctx.font="bold 22px sans-serif";ctx.fillText("게임 종료 · 다시 시작",210,75)}drawDino()}
-function jump(){if(running&&dy===0){vy=-11}}
-function startDino(){clearInterval(gameTimer);score=0;dy=0;vy=0;obx=620;running=true;$("dinoScore").textContent="점수 0";drawDino();gameTimer=setInterval(tick,30)}
-$("dinoStart").onclick=startDino;c.addEventListener("pointerdown",jump);document.addEventListener("keydown",e=>{if(e.code==="Space"&&$("game").querySelector("#dinoCanvas")){e.preventDefault();jump()}});
-function renderGame(which){
- document.querySelectorAll("[data-game]").forEach(b=>b.classList.toggle("secondary",b.dataset.game!==which));
- if(which==="dino"){$("game").innerHTML='<strong>공룡 점프</strong><p class="muted">화면을 누르거나 스페이스바를 눌러 장애물을 피하세요.</p><canvas id="dinoCanvas" width="620" height="180"></canvas><p><button id="dinoStart">시작 / 다시 시작</button> <span id="dinoScore" class="muted">점수 0</span></p>';c=$("dinoCanvas");ctx=c.getContext("2d");c.addEventListener("pointerdown",jump);$("dinoStart").onclick=startDino;drawDino();}
- else if(which==="pac"){$("game").innerHTML='<strong>팩맨 미니</strong><p class="muted">방향키로 움직여 점을 먹으세요. 벽에 닿으면 반대편으로 이동합니다.</p><canvas id="pacCanvas" width="360" height="220"></canvas><p id="pacScore" class="muted">점수 0</p>';startPac()}
- else {$("game").innerHTML='<strong>루미큐브 숫자 타일 연습</strong><p class="muted">타일을 눌러 선택하고, 숫자 3개 이상을 골라 같은 숫자 다른 색 또는 같은 색 연속 숫자 조합을 만들어 보세요. (간단 연습판)</p><div id="tiles" style="display:flex;flex-wrap:wrap;gap:7px"></div><p><button id="checkSet">선택 조합 확인</button> <span id="tileMsg" class="muted"></span></p>';startRummi()}
+
+$("clearHistory").addEventListener("click", () => {
+  storageRemove("busPortalHistory");
+  renderHistory();
+});
+
+function applyTheme(dark, persist = true) {
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  $("themeBtn").textContent = dark ? "☀️ 화이트 모드" : "🌙 다크 모드";
+  if (persist) storageSet("busPortalTheme", dark ? "dark" : "light");
 }
-document.querySelectorAll("[data-game]").forEach(b=>b.onclick=()=>renderGame(b.dataset.game));
-function startPac(){let pc=$("pacCanvas"),g=pc.getContext("2d"),x=30,y=30,pts=Array.from({length:45},(_,i)=>({x:20+(i%9)*40,y:20+Math.floor(i/9)*40,on:true})),sc=0;function paint(){g.fillStyle="#111827";g.fillRect(0,0,360,220);g.fillStyle="#facc15";pts.filter(p=>p.on).forEach(p=>{g.beginPath();g.arc(p.x,p.y,3,0,7);g.fill()});g.fillStyle="#facc15";g.beginPath();g.moveTo(x,y);g.arc(x,y,10,.25,Math.PI*1.75);g.closePath();g.fill();$("pacScore").textContent="점수 "+sc}function key(e){let k=e.key;if(!["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(k))return;e.preventDefault();if(k==="ArrowUp")y-=10;if(k==="ArrowDown")y+=10;if(k==="ArrowLeft")x-=10;if(k==="ArrowRight")x+=10;x=(x+360)%360;y=(y+220)%220;pts.forEach(p=>{if(p.on&&Math.hypot(p.x-x,p.y-y)<12){p.on=false;sc++}});paint()}document.onkeydown=key;paint()}
-function startRummi(){let colors=["red","blue","orange","black"],tiles=Array.from({length:20},(_,i)=>({n:i%13+1,c:colors[i%4],id:i}));let selected=new Set();$("tiles").innerHTML=tiles.map(t=>`<button type="button" data-tile="${t.id}" style="background:${t.c};color:white;min-width:38px">${t.n}</button>`).join("");$("tiles").onclick=e=>{let b=e.target.closest("[data-tile]");if(!b)return;let id=+b.dataset.tile;selected.has(id)?selected.delete(id):selected.add(id);b.style.outline=selected.has(id)?"4px solid var(--accent)":"none"};$("checkSet").onclick=()=>{let a=tiles.filter(t=>selected.has(t.id));let same=a.length>=3&&new Set(a.map(t=>t.n)).size===1&&new Set(a.map(t=>t.c)).size===a.length;let run=a.length>=3&&new Set(a.map(t=>t.c)).size===1&&a.map(t=>t.n).sort((x,y)=>x-y).every((n,i,arr)=>i===0||n===arr[i-1]+1);$("tileMsg").textContent=same||run?"유효한 조합입니다!":"아직 유효한 조합이 아닙니다."}}
-renderHistory();drawDino();
+$("themeBtn").addEventListener("click", () => {
+  applyTheme(document.documentElement.dataset.theme !== "dark");
+});
+applyTheme(storageGet("busPortalTheme") === "dark", false);
+
+function validStop(value) {
+  return typeof value === "string" && value.trim().length >= 2;
+}
+
+async function apiFetch(url, signal) {
+  const response = await fetch(url, {
+    method: "GET",
+    mode: "cors",
+    cache: "no-store",
+    signal,
+    headers: { Accept: "application/json" }
+  });
+
+  if (!response.ok) {
+    const extra = response.status === 403
+      ? " (인증키·활용신청·API 권한을 확인해 주세요.)"
+      : "";
+    throw new Error(`HTTP ${response.status}${extra}`);
+  }
+
+  const body = await response.text();
+  if (!body.trim()) throw new Error("API 응답이 비어 있습니다.");
+
+  if (body.trim().startsWith("{")) {
+    try {
+      return JSON.parse(body);
+    } catch {
+      throw new Error("API JSON 응답을 해석할 수 없습니다.");
+    }
+  }
+
+  if (body.trim().startsWith("<")) {
+    const documentXml = new DOMParser().parseFromString(body, "text/xml");
+    if (documentXml.querySelector("parsererror")) {
+      throw new Error("API XML 응답을 해석할 수 없습니다.");
+    }
+    const code = documentXml.querySelector("resultCode")?.textContent;
+    const message = documentXml.querySelector("resultMsg")?.textContent || "XML 오류 응답";
+    throw new Error(`${code || "XML"}: ${message}`);
+  }
+
+  throw new Error("알 수 없는 API 응답 형식입니다.");
+}
+
+let activeSearchController = null;
+const searchButton = $("searchForm").querySelector('button[type="submit"]');
+
+$("searchForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const from = $("from").value.trim();
+  const to = $("to").value.trim();
+  const nodeId = $("nodeId").value.trim();
+
+  if (!validStop(from)) {
+    setMessage("출발 정류장을 두 글자 이상 입력해 주세요.");
+    $("from").focus();
+    return;
+  }
+  if (!nodeId) {
+    setMessage("출발 정류장 고유 ID(nodeId)를 입력해 주세요. 예: CJB283000053");
+    $("nodeId").focus();
+    return;
+  }
+
+  if (activeSearchController) activeSearchController.abort();
+
+  const controller = new AbortController();
+  activeSearchController = controller;
+  const timer = setTimeout(() => controller.abort(), 12000);
+  let historyStatus = "조회 실패";
+
+  searchButton.disabled = true;
+  setMessage("출발 정류장의 실시간 도착정보를 확인하고 있습니다…");
+  $("result").hidden = true;
+
+  try {
+    const url = `${API_BASE}/getSttnAcctoArvlPrearngeInfoList?serviceKey=${encodeURIComponent(SERVICE_KEY)}&_type=json&cityCode=33010&nodeId=${encodeURIComponent(nodeId)}`;
+    const data = await apiFetch(url, controller.signal);
+
+    const header = data?.response?.header;
+    const resultCode = header?.resultCode;
+    if (resultCode && !["00", "0"].includes(String(resultCode))) {
+      throw new Error(header.resultMsg || `API 오류 코드: ${resultCode}`);
+    }
+
+    const rawItems = data?.response?.body?.items?.item;
+    if (!rawItems) {
+      throw new Error(header?.resultMsg || "도착정보가 없습니다. 정류장 ID와 지역 코드를 확인해 주세요.");
+    }
+
+    const rows = Array.isArray(rawItems) ? rawItems : [rawItems];
+    const parseApiNumber = value => value === null || value === undefined || String(value).trim() === ""
+      ? NaN
+      : Number(value);
+    const usableRows = rows
+      .filter(item => item && (item.routeNo || parseApiNumber(item.arrtime) >= 0))
+      .sort((a, b) => parseApiNumber(a.arrtime) - parseApiNumber(b.arrtime));
+
+    if (!usableRows.length) {
+      throw new Error("표시할 도착정보가 없습니다. 해당 정류장의 운행 정보를 확인해 주세요.");
+    }
+
+    const first = usableRows[0];
+    const arrivalSeconds = parseApiNumber(first.arrtime);
+    const remainingStops = parseApiNumber(first.arrprevstationcnt);
+
+    $("result").hidden = false;
+    $("bus").textContent = first.routeNo || "버스 정보 없음";
+    $("stopsCount").textContent = Number.isFinite(remainingStops)
+      ? `${remainingStops}개`
+      : "—";
+    $("minutes").textContent = Number.isFinite(arrivalSeconds)
+      ? `${Math.max(0, Math.ceil(arrivalSeconds / 60))}분`
+      : "—";
+
+    $("resultNote").textContent =
+      `${from} 정류장의 실시간 도착정보입니다. 입력한 도착지${to ? `(${to})` : ""}까지의 경로·환승 정보는 아직 제공하지 않습니다.`;
+    setMessage(`실시간 도착정보 ${usableRows.length}건을 확인했습니다.`);
+    historyStatus = `${first.routeNo || "버스"} 도착정보 ${usableRows.length}건`;
+  } catch (error) {
+    if (activeSearchController !== controller) return;
+
+    const reason = error.name === "AbortError"
+      ? "API 응답 시간이 초과되었습니다(12초)."
+      : error instanceof TypeError
+        ? "네트워크 또는 CORS 오류입니다. API 서버의 브라우저 접근 허용 여부를 확인해 주세요."
+        : error.message || "네트워크 오류";
+
+    setMessage(`실시간 정보를 불러오지 못했습니다: ${reason}`);
+    $("result").hidden = true;
+    historyStatus = `조회 실패: ${reason}`;
+  } finally {
+    clearTimeout(timer);
+    if (activeSearchController === controller) {
+      activeSearchController = null;
+      searchButton.disabled = false;
+      saveHistory(from, to, historyStatus);
+    }
+  }
+});
+
+$("gpsBtn").addEventListener("click", () => {
+  const output = $("gpsMessage");
+  if (!navigator.geolocation) {
+    output.textContent = "이 브라우저는 위치 기능을 지원하지 않습니다.";
+    return;
+  }
+
+  output.textContent = "위치 권한을 요청하고 있습니다…";
+  navigator.geolocation.getCurrentPosition(position => {
+    const { latitude, longitude } = position.coords;
+    output.textContent =
+      `위치 권한 허용됨 · 위도 ${latitude.toFixed(5)}, 경도 ${longitude.toFixed(5)}. 가까운 정류장을 찾으려면 정류장 좌표 데이터가 추가로 필요합니다.`;
+  }, error => {
+    output.textContent = error.code === 1
+      ? "위치 권한이 거부되었습니다. 브라우저 사이트 설정에서 허용할 수 있습니다."
+      : error.code === 3
+        ? "위치 확인 시간이 초과되었습니다."
+        : "현재 위치를 확인하지 못했습니다.";
+  }, {
+    enableHighAccuracy: true,
+    timeout: 10000,
+    maximumAge: 30000
+  });
+});
+
+let gameTimer = null;
+let score = 0;
+let dy = 0;
+let vy = 0;
+let obstacleX = 620;
+let running = false;
+let activeGame = "dino";
+let pacState = null;
+let c = $("dinoCanvas");
+let ctx = c.getContext("2d");
+
+const dinoSprite = new Image();
+dinoSprite.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="112" height="84" viewBox="0 0 112 84">
+  <ellipse cx="56" cy="77" rx="34" ry="4" fill="#0f172a" opacity=".14"/>
+  <path d="M33 48C20 48 11 42 7 31c11 4 19 2 28-5l10 13z" fill="#218c54" stroke="#145c3a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M30 48c-2-13 5-25 20-29 13-4 30 1 35 13 4 10-1 23-12 29-12 7-31 5-40-2z" fill="#43b66e" stroke="#145c3a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M42 28l5-10 7 9 7-13 7 13 8-8 4 14" fill="#f4a340" stroke="#145c3a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M67 29c2-12 12-19 24-16 10 2 15 11 12 20-2 8-10 12-20 11l-12-4z" fill="#52c77b" stroke="#145c3a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M77 42c8 3 16 2 22-2-2 8-9 13-18 12l-9-3z" fill="#f3bd72" stroke="#145c3a" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="91" cy="24" r="3.4" fill="#fff"/><circle cx="92" cy="24" r="1.7" fill="#172033"/>
+  <path d="M48 54l-2 14c-1 5 2 7 8 7h8c2 0 3-2 1-4l-7-7 3-9z" fill="#2b9b5d" stroke="#145c3a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M72 53l2 13c1 4 4 6 9 6h7c3 0 3-3 1-4l-8-6-1-11z" fill="#2b9b5d" stroke="#145c3a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M50 74h11m22-2h9" stroke="#145c3a" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="39" cy="42" r="3" fill="#b4f0c8" opacity=".9"/><circle cx="51" cy="35" r="2.5" fill="#b4f0c8" opacity=".9"/>
+</svg>`);
+
+dinoSprite.onload = () => {
+  if (activeGame === "dino" && $("dinoCanvas")) {
+    c = $("dinoCanvas");
+    ctx = c.getContext("2d");
+    drawDino();
+  }
+};
+
+function drawDino(gameOver = false) {
+  if (!c || !ctx || !document.contains(c)) return;
+
+  ctx.clearRect(0, 0, c.width, c.height);
+  ctx.strokeStyle = "#64748b";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(0, 150);
+  ctx.lineTo(c.width, 150);
+  ctx.stroke();
+
+  if (dinoSprite.complete && dinoSprite.naturalWidth) {
+    ctx.drawImage(dinoSprite, 42, 92 + dy, 82, 61);
+  }
+
+  ctx.fillStyle = "#dc2626";
+  ctx.fillRect(obstacleX, 125, 14, 25);
+  ctx.fillRect(obstacleX + 5, 117, 5, 12);
+
+  ctx.fillStyle = "#64748b";
+  ctx.font = "13px sans-serif";
+  ctx.fillText("SPACE / 터치 = 점프", 450, 22);
+
+  if (gameOver) {
+    ctx.fillStyle = "rgba(15,23,42,.72)";
+    ctx.fillRect(125, 55, 370, 55);
+    ctx.fillStyle = "#fff";
+    ctx.font = "bold 22px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("게임 종료 · 다시 시작", 310, 90);
+    ctx.textAlign = "start";
+  }
+}
+
+function stopDino() {
+  running = false;
+  if (gameTimer !== null) {
+    clearInterval(gameTimer);
+    gameTimer = null;
+  }
+}
+
+function tickDino() {
+  if (!running || activeGame !== "dino") return;
+
+  vy += 0.65;
+  dy = Math.min(0, dy + vy);
+  if (dy === 0) vy = 0;
+
+  obstacleX -= 6;
+  if (obstacleX < -20) {
+    obstacleX = 640 + Math.random() * 160;
+    score += 1;
+    if ($("dinoScore")) $("dinoScore").textContent = `점수 ${score}`;
+  }
+
+  const dinoBox = {
+    left: 54,
+    right: 112,
+    top: 101 + dy,
+    bottom: 149 + dy
+  };
+  const obstacleBox = {
+    left: obstacleX + 2,
+    right: obstacleX + 12,
+    top: 119,
+    bottom: 150
+  };
+  const collided =
+    dinoBox.left < obstacleBox.right &&
+    dinoBox.right > obstacleBox.left &&
+    dinoBox.top < obstacleBox.bottom &&
+    dinoBox.bottom > obstacleBox.top;
+
+  if (collided) {
+    stopDino();
+    drawDino(true);
+    return;
+  }
+
+  drawDino();
+}
+
+function jumpDino() {
+  if (running && dy === 0) vy = -11;
+}
+
+function startDino() {
+  stopDino();
+  if (!$("dinoCanvas")) return;
+
+  c = $("dinoCanvas");
+  ctx = c.getContext("2d");
+  activeGame = "dino";
+  score = 0;
+  dy = 0;
+  vy = 0;
+  obstacleX = 620;
+  running = true;
+  $("dinoScore").textContent = "점수 0";
+  drawDino();
+  gameTimer = setInterval(tickDino, 30);
+}
+
+function startPac() {
+  const canvas = $("pacCanvas");
+  const context = canvas.getContext("2d");
+  const state = {
+    x: 30,
+    y: 30,
+    score: 0,
+    points: Array.from({ length: 45 }, (_, index) => ({
+      x: 20 + (index % 9) * 40,
+      y: 20 + Math.floor(index / 9) * 40,
+      active: true
+    }))
+  };
+
+  function paint() {
+    if (activeGame !== "pac" || !document.contains(canvas)) return;
+    context.fillStyle = "#111827";
+    context.fillRect(0, 0, canvas.width, canvas.height);
+
+    context.fillStyle = "#facc15";
+    state.points.filter(point => point.active).forEach(point => {
+      context.beginPath();
+      context.arc(point.x, point.y, 3, 0, Math.PI * 2);
+      context.fill();
+    });
+
+    context.beginPath();
+    context.moveTo(state.x, state.y);
+    context.arc(state.x, state.y, 10, 0.25, Math.PI * 1.75);
+    context.closePath();
+    context.fill();
+
+    $("pacScore").textContent = `점수 ${state.score}`;
+  }
+
+  function handleKey(event) {
+    const directions = {
+      ArrowUp: [0, -10],
+      ArrowDown: [0, 10],
+      ArrowLeft: [-10, 0],
+      ArrowRight: [10, 0]
+    };
+    const direction = directions[event.key];
+    if (!direction) return false;
+
+    state.x = (state.x + direction[0] + canvas.width) % canvas.width;
+    state.y = (state.y + direction[1] + canvas.height) % canvas.height;
+
+    state.points.forEach(point => {
+      if (point.active && Math.hypot(point.x - state.x, point.y - state.y) < 12) {
+        point.active = false;
+        state.score += 1;
+      }
+    });
+
+    paint();
+    return true;
+  }
+
+  pacState = { handleKey };
+  paint();
+}
+
+function renderGame(which) {
+  stopDino();
+  pacState = null;
+  activeGame = which;
+
+  document.querySelectorAll("[data-game]").forEach(button => {
+    const selected = button.dataset.game === which;
+    button.classList.toggle("secondary", !selected);
+    button.setAttribute("aria-pressed", String(selected));
+  });
+
+  if (which === "dino") {
+    $("game").innerHTML = `
+      <strong>공룡 점프</strong>
+      <p class="muted">화면을 누르거나 스페이스바를 눌러 장애물을 피하세요.</p>
+      <canvas id="dinoCanvas" width="620" height="180" aria-label="공룡 점프 게임"></canvas>
+      <p><button id="dinoStart" type="button">시작 / 다시 시작</button>
+      <span id="dinoScore" class="muted">점수 0</span></p>`;
+    c = $("dinoCanvas");
+    ctx = c.getContext("2d");
+    c.addEventListener("pointerdown", jumpDino);
+    $("dinoStart").addEventListener("click", startDino);
+    drawDino();
+  } else if (which === "pac") {
+    $("game").innerHTML = `
+      <strong>팩맨 미니</strong>
+      <p class="muted">방향키로 움직여 점을 먹으세요. 벽에 닿으면 반대편으로 이동합니다.</p>
+      <canvas id="pacCanvas" width="360" height="220" aria-label="팩맨 미니 게임"></canvas>
+      <p id="pacScore" class="muted">점수 0</p>`;
+    startPac();
+  }
+}
+
+document.querySelectorAll("[data-game]").forEach(button => {
+  button.addEventListener("click", () => renderGame(button.dataset.game));
+});
+
+document.addEventListener("keydown", event => {
+  const target = event.target;
+  if (target && target.closest && target.closest("input, textarea, select, button, [contenteditable='true']")) {
+    return;
+  }
+
+  if (activeGame === "dino" && event.code === "Space" && $("dinoCanvas")) {
+    event.preventDefault();
+    jumpDino();
+  } else if (activeGame === "pac" && pacState && pacState.handleKey(event)) {
+    event.preventDefault();
+  }
+});
+
+$("dinoStart").addEventListener("click", startDino);
+c.addEventListener("pointerdown", jumpDino);
+
+renderHistory();
+drawDino();
 </script>
 </body></html>
